@@ -180,7 +180,8 @@ void TabSplitMenu::splitWithTab(int targetIndex, int sourceIndex, Qt::Orientatio
         oldWidget->setVisible(false);
         oldWidget->setParent(nullptr);
     }
-    target->addTerminalDisplay(display, orientation);
+    // The picked tab's terminal goes first (left/top), the right-clicked tab's after it.
+    target->addTerminalDisplay(display, orientation, Konsole::ViewSplitter::AddBehavior::AddBefore);
     if (QWidget *newWidget = Konsole::ViewSplitter::containerWidgetForDisplay(display)) {
         newWidget->setVisible(true);
     }
