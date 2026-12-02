@@ -71,9 +71,14 @@ void FileSortProxy::setSortMode(SortMode mode)
 
 void FileSortProxy::setFilterPattern(const QString &pattern)
 {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
     beginFilterChange();
     m_filter.setPattern(pattern);
     endFilterChange(Direction::Rows);
+#else
+    m_filter.setPattern(pattern);
+    invalidateFilter();
+#endif
 }
 
 bool FileSortProxy::fileLessThan(const QFileInfo &a, const QFileInfo &b) const

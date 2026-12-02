@@ -1,4 +1,4 @@
-#define KONSOLE_VERSION "26.08.3"
+#define KONSOLE_VERSION "25.04.2"
 #define HAVE_OS_DRAGONFLYBSD 0
 #define WITH_X11 1
 #define HAVE_DBUS 1

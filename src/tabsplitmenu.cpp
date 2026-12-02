@@ -176,6 +176,7 @@ void TabSplitMenu::splitWithTab(int targetIndex, int sourceIndex, Qt::Orientatio
     }
 
     // Same steps Konsole uses when a terminal is dragged onto another tab's terminal.
+#ifdef KONSOLE_HAS_CONTAINER_WIDGET
     if (QWidget *oldWidget = Konsole::ViewSplitter::containerWidgetForDisplay(display)) {
         oldWidget->setVisible(false);
         oldWidget->setParent(nullptr);
@@ -184,5 +185,11 @@ void TabSplitMenu::splitWithTab(int targetIndex, int sourceIndex, Qt::Orientatio
     if (QWidget *newWidget = Konsole::ViewSplitter::containerWidgetForDisplay(display)) {
         newWidget->setVisible(true);
     }
+#else
+    display->setVisible(false);
+    display->setParent(nullptr);
+    target->addTerminalDisplay(display, orientation);
+    display->setVisible(true);
+#endif
     display->setFocus(Qt::OtherFocusReason);
 }
