@@ -1,0 +1,9 @@
+#define KONSOLE_VERSION "26.08.3"
+#define HAVE_OS_DRAGONFLYBSD 0
+#define WITH_X11 1
+#define HAVE_DBUS 1
+#define ENABLE_DECRQCRA 0
+#define HAVE_GETPWUID 1
+#define HAVE_MALLOC_TRIM 1
+#define HAVE_KAPSULE 0
+#define HAVE_LIBSSH 1
