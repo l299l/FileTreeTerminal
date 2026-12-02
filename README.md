@@ -43,3 +43,7 @@ version into `konsole-src/`) for headers only and links against the installed `l
 
 After a Konsole upgrade the plugin simply stops loading (the versioned library name changes) — run
 `./install.sh` again.
+
+## License
+
+GPL-2.0-or-later — see [LICENSE](LICENSE).
