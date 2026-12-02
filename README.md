@@ -2,11 +2,45 @@
 
 A dock panel for Konsole showing a folder tree that follows the active tab's working directory.
 
+## Requirements
+
+Konsole 6 (KDE Plasma 6) plus a C++20 compiler, CMake, git and the Qt 6 / KDE Frameworks 6 development files.
+
+**Arch Linux / Manjaro / EndeavourOS** (the frameworks packages already include their headers):
+
+```bash
+sudo pacman -S --needed base-devel cmake git qt6-base \
+  kcoreaddons ki18n kxmlgui kconfigwidgets kwidgetsaddons kpty kbookmarks knotifications
+```
+
+**Debian / Parrot OS / Ubuntu / Kali**:
+
+```bash
+sudo apt install build-essential cmake git qt6-base-dev \
+  libkf6coreaddons-dev libkf6i18n-dev libkf6xmlgui-dev libkf6configwidgets-dev \
+  libkf6widgetsaddons-dev libkf6pty-dev libkf6bookmarks-dev libkf6notifications-dev
+```
+
 ## Install
 
 ```bash
 ./install.sh
 ```
+
+The script detects the installed Konsole version and where your distribution keeps its libraries
+(`/usr/lib` on Arch, `/usr/lib/x86_64-linux-gnu` on Debian-based systems), builds against them and installs the
+plugin into Konsole's plugin folder (`<libdir>/qt6/plugins/konsoleplugins`). It asks for `sudo` only for the final
+install step.
+
+To build by hand, pass the same paths to CMake:
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DKONSOLE_VERSION=<version> \
+  -DKONSOLE_LIB_DIR=<dir containing libkonsoleprivate.so.<version>>
+cmake --build build && sudo cmake --install build
+```
+
+`KONSOLE_PLUGIN_DIR` defaults to `${KONSOLE_LIB_DIR}/qt6/plugins/konsoleplugins` and can be overridden too.
 
 Then restart Konsole, enable **File Tree** in *Settings → Configure Konsole → Plugins*, and toggle it with
 **Ctrl+Shift+F3** (or *Plugins → Show File Tree*).
@@ -40,6 +74,10 @@ Right-click a tab in Konsole:
 Konsole does not ship plugin headers, so the build uses the Konsole source tree (cloned at the exact installed
 version into `konsole-src/`) for headers only and links against the installed `libkonsoleprivate` /
 `libkonsoleapp`. `compat/` stands in for headers Konsole normally generates at configure time.
+
+The code builds against both older and newer Konsole/Qt releases (e.g. Konsole 25.04 on Qt 6.8 as shipped by
+Debian 13 / Parrot, and Konsole 26.08 on Arch): CMake checks the Konsole headers for the newer split-view API, and Qt versions before 6.10 use the
+older proxy-filter call.
 
 After a Konsole upgrade the plugin simply stops loading (the versioned library name changes) — run
 `./install.sh` again.

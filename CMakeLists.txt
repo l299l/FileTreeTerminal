@@ -9,6 +9,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(KONSOLE_VERSION "26.08.3" CACHE STRING "Installed Konsole version to build against")
 set(KONSOLE_SOURCE_DIR "${CMAKE_SOURCE_DIR}/konsole-src" CACHE PATH "Konsole source tree matching KONSOLE_VERSION")
 set(KONSOLE_LIB_DIR "/usr/lib" CACHE PATH "Directory holding libkonsoleprivate/libkonsoleapp")
+set(KONSOLE_PLUGIN_DIR "${KONSOLE_LIB_DIR}/qt6/plugins/konsoleplugins" CACHE PATH "Directory Konsole loads plugins from")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets DBus)
 foreach(kf CoreAddons I18n XmlGui ConfigWidgets WidgetsAddons Pty Bookmarks Notifications)
@@ -29,6 +30,12 @@ target_compile_definitions(konsole_filetreeplugin PRIVATE
     QT_NO_CAST_FROM_ASCII
 )
 
+# Konsole 26.x wraps each terminal in a container widget inside the splitter; older versions don't.
+file(READ "${KONSOLE_SOURCE_DIR}/src/widgets/ViewSplitter.h" _viewsplitter_h)
+if(_viewsplitter_h MATCHES "containerWidgetForDisplay")
+    target_compile_definitions(konsole_filetreeplugin PRIVATE KONSOLE_HAS_CONTAINER_WIDGET=1)
+endif()
+
 target_include_directories(konsole_filetreeplugin PRIVATE
     ${CMAKE_SOURCE_DIR}/compat
     ${KONSOLE_SOURCE_DIR}/src
@@ -45,4 +52,4 @@ target_link_libraries(konsole_filetreeplugin PRIVATE
     ${KONSOLE_LIB_DIR}/libkonsoleapp.so.${KONSOLE_VERSION}
 )
 
-install(TARGETS konsole_filetreeplugin LIBRARY DESTINATION lib/qt6/plugins/konsoleplugins)
+install(TARGETS konsole_filetreeplugin LIBRARY DESTINATION ${KONSOLE_PLUGIN_DIR})

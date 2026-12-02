@@ -3,6 +3,6 @@
         "Name": "File Tree",
         "Description": "Folder tree panel that follows the terminal's working directory",
         "Icon": "folder-tree",
-        "Version": "26.08.3"
+        "Version": "25.04.2"
     }
 }
